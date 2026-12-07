@@ -925,6 +925,7 @@
   <li><strong>Second Shadow Smooth :</strong> Softness of the edge between the two shadows</li>
   <li><strong>Debug Shadows :</strong> Shows light / shadow / second shadow as flat greys, useful while tuning the Threshold</li>
   <li><strong>Shadow Edge :</strong> Darker band along the light/shadow boundary. See <a href="../ShadowEdge/">Shadow Edge</a></li>
+  <li><strong>Soft Gradient :</strong> One soft shading layer over the whole character. See <a href="#soft-gradient">Soft Gradient</a></li>
 </ul>
 
 <h3 id="second-shadow-on-the-face">Second Shadow on the Face</h3>
@@ -938,17 +939,54 @@
 
 <p>If you enable the Face Shadow Property feature, the Second Shadow adjustment will be hidden.</p>
 
+<h3 id="soft-gradient">Soft Gradient</h3>
+
+<p><img src="../images/SoftGradient_Explained.webp" alt="Soft Gradient" /></p>
+
+<p>Adds one soft shading layer on top of the toon shading. You pick a single color and the shader spreads it over the character by itself: strongest where the surface faces away from the light, fading out where it faces the light.</p>
+
+<p>The layer is multiplied over Base Color, Shadow Color and the second shadow together, so the cel edge and the shadow steps stay visible underneath. This gives a clean toon edge and a wide, soft sense of volume at the same time, with no ramp texture and no gradient painted into the character textures.</p>
+
+<p><em>(Soft Gradient will be added in Version 2.8.0.)</em></p>
+
+<p>Turn on <strong>Soft Gradient</strong> at the bottom of the ToonRampShade section.</p>
+
+<p><strong>Soft Gradient parameters</strong></p>
+
+<ul>
+  <li><strong>Gradient Color :</strong> The color multiplied over the character where the layer is strongest <em>(white = no effect / darker = deeper shading)</em></li>
+  <li><strong>Gradient Intensity :</strong> Strength of the layer <em>(0 = no change)</em></li>
+  <li><strong>Gradient Range :</strong> How far the layer reaches from the side facing away, toward the light <em>(1 = the whole character / 0.5 = ends at the shadow edge)</em></li>
+  <li><strong>Debug Gradient :</strong> Shows the layer alone as a grey <em>(white = no change / black = full Gradient Color)</em></li>
+</ul>
+
+<p><strong>How it combines with other features</strong></p>
+
+<ul>
+  <li><strong>2 Shadows / Shadow Edge :</strong> The layer sits on top. Both keep their own colors and edges</li>
+  <li><strong><a href="../faceshadow/">Face Shadow</a> :</strong> The shadow shape still comes from the Face Texture and stays sharp. The gradient is added over it</li>
+  <li><strong>Halftone :</strong> The pattern follows the colors after Soft Gradient, so darker areas take more ink</li>
+  <li><strong>Hair Highlight / Specular / Rim Light / MatCap :</strong> These sit above the layer and keep their full brightness</li>
+  <li><strong>Additional lights :</strong> Not darkened by the layer, which follows the main light only</li>
+</ul>
+
 <h3 id="tips">Tips</h3>
 
 <ul>
   <li>If the second shadow covers too much, raise <strong>Second Shadow Threshold</strong></li>
   <li>If the two steps look like one, give <strong>Second Shadow Color</strong> more contrast against Shadow Color</li>
   <li>If the step edges flicker at a distance, raise <strong>ToonRampSmooth</strong> or <strong>Second Shadow Smooth</strong> slightly</li>
+  <li>If the character looks dull with Soft Gradient on, use a lighter <strong>Gradient Color</strong> or lower <strong>Gradient Intensity</strong></li>
+  <li>If you want the lit side to stay flat and only the shadow side to gain depth, lower <strong>Gradient Range</strong> toward 0.5</li>
+  <li>Soft Gradient follows the surface normals of the mesh. If the face shows too much shading around the nose and cheeks, lower <strong>Gradient Intensity</strong> on the face material only</li>
+  <li>For a softer, painted look, combine Soft Gradient with a higher <strong>ToonRampSmooth</strong></li>
 </ul>
 
 <h3 id="performance">Performance</h3>
 
 <p>2 Shadows costs a few arithmetic operations per pixel and no extra texture sample.</p>
+
+<p>Soft Gradient is the same: a few arithmetic operations per pixel, no texture sample, and no cost while it is turned off.</p>
 
 <hr />
 
