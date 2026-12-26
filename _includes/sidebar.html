@@ -24,7 +24,7 @@
 {% assign shaderEmission = site.pages | where: "url", "/env/shader/emissive/" | first %}
 {% assign shaderFog = site.pages | where: "url", "/env/shader/fog/" | first %}
 {% assign shaderOcclusionMask = site.pages | where: "url", "/env/shader/occlusion-mask/" | first %}
-{% if shaderOverview or shaderPaintMode or shaderTriplanar or shaderPlanarReflection or shaderScreenSpaceReflection or shaderNormal or shaderSpecular or shaderRimLight or shaderHalftone or shaderStochastic or shaderAccumulation or shaderWind or shaderEmission or shaderFog %}
+{% if shaderOverview or shaderPaintMode or shaderTriplanar or shaderPlanarReflection or shaderScreenSpaceReflection or shaderNormal or shaderSpecular or shaderRimLight or shaderHalftone or shaderStochastic or shaderAccumulation or shaderWind or shaderEmission or shaderFog or shaderOcclusionMask %}
 <h3>Environment Shader</h3>
 
 {% if shaderOverview %}
