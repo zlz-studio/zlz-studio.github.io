@@ -70,6 +70,8 @@ The component is found at `Add Component > ZLZ > Environment Shader > ZLZ_Env Oc
 
 ### 3. Scenery that should open (Holes only)
 
+![Material_OcclusionMask](../occlusion-mask/Material_OcclusionMask.png)
+
 On each scenery material that should open, turn on **Occlusion Mask** in the Features grid. There is no section to tune in the material : how much it opens is set per group on the Renderer Feature.
 
 Skip this step if you only want Fill and Line.
@@ -83,6 +85,8 @@ Low steps, stairs or a ledge the character stands behind can trigger a line or a
 ---
 
 ## Parameters : Renderer Feature
+
+![RenderFeature_OcclusionMask](../occlusion-mask/RenderFeature_OcclusionMask.png)
 
 Open the URP Renderer asset and find **ZLZ Env Occlusion Mask**.
 
@@ -123,6 +127,8 @@ One entry per kind of character, up to `8`. The package starts with **Character*
 ---
 
 ## Fade Settings
+
+![FadeSettings_OcclusionMask](../occlusion-mask/FadeSettings_OcclusionMask.png)
 
 Used when Activation is By Script. Create the asset with the `New` button on the Renderer Feature, or from `Create > ZLZ > FX Settings > Env Occlusion Fade Settings`.
 
