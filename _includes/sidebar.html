@@ -23,6 +23,7 @@
 {% assign shaderWind = site.pages | where: "url", "/env/shader/leaf-wind/" | first %}
 {% assign shaderEmission = site.pages | where: "url", "/env/shader/emissive/" | first %}
 {% assign shaderFog = site.pages | where: "url", "/env/shader/fog/" | first %}
+{% assign shaderOcclusionMask = site.pages | where: "url", "/env/shader/occlusion-mask/" | first %}
 {% if shaderOverview or shaderPaintMode or shaderTriplanar or shaderPlanarReflection or shaderScreenSpaceReflection or shaderNormal or shaderSpecular or shaderRimLight or shaderHalftone or shaderStochastic or shaderAccumulation or shaderWind or shaderEmission or shaderFog %}
 <h3>Environment Shader</h3>
 
@@ -123,6 +124,13 @@
 <a href="{{ '/env/shader/fog/' | relative_url }}"
    class="{% if page.url contains '/env/shader/fog/' %}active{% endif %}">
    Fog
+</a>
+{% endif %}
+
+{% if shaderOcclusionMask %}
+<a href="{{ '/env/shader/occlusion-mask/' | relative_url }}"
+   class="{% if page.url contains '/env/shader/occlusion-mask/' %}active{% endif %}">
+   Occlusion Mask
 </a>
 {% endif %}
 
@@ -363,6 +371,36 @@
 </a>
 
 <div class="sideTree">
+
+<a href="{{ '/env/changelog/2.3.0/' | relative_url }}"
+   class="{% if page.url contains '/env/changelog/2.3.0/' %}active{% endif %}">
+   v2.3.0
+</a>
+
+<a href="{{ '/env/changelog/2.2.0/' | relative_url }}"
+   class="{% if page.url contains '/env/changelog/2.2.0/' %}active{% endif %}">
+   v2.2.0
+</a>
+
+<a href="{{ '/env/changelog/2.1.0/' | relative_url }}"
+   class="{% if page.url contains '/env/changelog/2.1.0/' %}active{% endif %}">
+   v2.1.0
+</a>
+
+<a href="{{ '/env/changelog/2.0.0/' | relative_url }}"
+   class="{% if page.url contains '/env/changelog/2.0.0/' %}active{% endif %}">
+   v2.0.0
+</a>
+
+<a href="{{ '/env/changelog/1.9.0/' | relative_url }}"
+   class="{% if page.url contains '/env/changelog/1.9.0/' %}active{% endif %}">
+   v1.9.0
+</a>
+
+<a href="{{ '/env/changelog/1.8.0/' | relative_url }}"
+   class="{% if page.url contains '/env/changelog/1.8.0/' %}active{% endif %}">
+   v1.8.0
+</a>
 
 <a href="{{ '/env/changelog/1.7.0/' | relative_url }}"
    class="{% if page.url contains '/env/changelog/1.7.0/' %}active{% endif %}">

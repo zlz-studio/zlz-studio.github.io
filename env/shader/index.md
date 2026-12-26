@@ -72,6 +72,7 @@ Every section carries a status strip telling you whether its pieces are complete
 | **Water** | Every water body listed, toggled on and off one at a time, its material managed, and the Foam Flow baked |
 | **Underwater** | Status of the Renderer Feature behind the underwater view |
 | **Environment Fog** | Status of the fog Renderer Feature, plus a button that creates the Fog Global in the scene |
+| **Occlusion Mask** | Status of the Occlusion Mask Renderer Feature, how many characters are marked, and an `Open Settings` button that selects the renderer holding its settings |
 | **Grass** | The heart of the grass system — choose which surfaces grow grass, manage Grass Types, paint extra by hand, `Grow All` / `Clear All`, and set the ground colour |
 | **Grass Performance** | Switch on the half-resolution grass pass |
 | **Grass Color Capture** | Status of the ground-colour camera, with a repair button |
@@ -115,7 +116,7 @@ The split is not just tidiness, it changes behaviour: a Dashboard works on **eve
 
 ![RenderFeatures](../shader/RenderFeatures.png)
 
-Adding a Dashboard installs these five Renderer Features straight away — and installs them on **every Quality Level**, not only the tier that happens to be active.
+Adding a Dashboard installs these six Renderer Features straight away — and installs them on **every Quality Level**, not only the tier that happens to be active.
 
 | Renderer Feature | Installed for |
 |---|---|
@@ -124,6 +125,7 @@ Adding a Dashboard installs these five Renderer Features straight away — and i
 | **ZLZ Env Fog** | The scene atmosphere : distance haze, ground mist, and a sky that matches |
 | **ZLZ Env Grass Resolution** | The grass performance mode — drawing grass below full resolution and compositing it back |
 | **ZLZ Env Underwater** | What the camera sees while submerged : underwater fog, and the transition on the way down |
+| **ZLZ Env Occlusion Mask** | Keeps characters readable behind scenery : holes, a line and a fill. See [Occlusion Mask]({{ '/env/shader/occlusion-mask/' | relative_url }}) |
 
 It also creates **two extra renderers** that do not ship with the package but are generated inside your project:
 

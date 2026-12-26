@@ -1,14 +1,20 @@
 ---
 layout: docs
 title: Changelog
-last_modified_at: 2026-10-20
+last_modified_at: 2026-12-26
 ---
 
 # Changelog
 
 All notable changes to **ZLZ Env Shader** are documented here. Select a version:
 
-- [v1.7.0 — Halftone Pattern](/env/changelog/1.7.0/) — **Latest version**
+- [v2.3.0 — Occlusion Mask](/env/changelog/2.3.0/) — **Latest version**
+- [v2.2.0 — MatCap & Fixes › SSR, Grass](/env/changelog/2.2.0/)
+- [v2.1.0 — Hotfix › Specular](/env/changelog/2.1.0/)
+- [v2.0.0 — Hotfix › Fog Order (Unity 6)](/env/changelog/2.0.0/)
+- [v1.9.0 — Hotfix › Modified Materials](/env/changelog/1.9.0/)
+- [v1.8.0 — Hotfix › Depth-only Camera](/env/changelog/1.8.0/)
+- [v1.7.0 — Halftone Pattern](/env/changelog/1.7.0/)
 - [v1.6.0 — Hotfix › Texture Paint](/env/changelog/1.6.0/)
 - [v1.5.0 — Hotfix › Sampler Limit](/env/changelog/1.5.0/)
 - [v1.4.0 — Rim Light & Paint Mode](/env/changelog/1.4.0/)
