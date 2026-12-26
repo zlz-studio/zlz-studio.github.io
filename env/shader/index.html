@@ -593,6 +593,7 @@
 
 
 
+
 <h3>Environment Shader</h3>
 
 
@@ -692,6 +693,13 @@
 <a href="/env/shader/fog/"
    class="">
    Fog
+</a>
+
+
+
+<a href="/env/shader/occlusion-mask/"
+   class="">
+   Occlusion Mask
 </a>
 
 
@@ -897,6 +905,36 @@
 
 <div class="sideTree">
 
+<a href="/env/changelog/2.3.0/"
+   class="">
+   v2.3.0
+</a>
+
+<a href="/env/changelog/2.2.0/"
+   class="">
+   v2.2.0
+</a>
+
+<a href="/env/changelog/2.1.0/"
+   class="">
+   v2.1.0
+</a>
+
+<a href="/env/changelog/2.0.0/"
+   class="">
+   v2.0.0
+</a>
+
+<a href="/env/changelog/1.9.0/"
+   class="">
+   v1.9.0
+</a>
+
+<a href="/env/changelog/1.8.0/"
+   class="">
+   v1.8.0
+</a>
+
 <a href="/env/changelog/1.7.0/"
    class="">
    v1.7.0
@@ -1067,6 +1105,10 @@
       <td>Status of the fog Renderer Feature, plus a button that creates the Fog Global in the scene</td>
     </tr>
     <tr>
+      <td><strong>Occlusion Mask</strong></td>
+      <td>Status of the Occlusion Mask Renderer Feature, how many characters are marked, and an <code class="language-plaintext highlighter-rouge">Open Settings</code> button that selects the renderer holding its settings</td>
+    </tr>
+    <tr>
       <td><strong>Grass</strong></td>
       <td>The heart of the grass system — choose which surfaces grow grass, manage Grass Types, paint extra by hand, <code class="language-plaintext highlighter-rouge">Grow All</code> / <code class="language-plaintext highlighter-rouge">Clear All</code>, and set the ground colour</td>
     </tr>
@@ -1173,7 +1215,7 @@
 
 <p><img src="../shader/RenderFeatures.png" alt="RenderFeatures" /></p>
 
-<p>Adding a Dashboard installs these five Renderer Features straight away — and installs them on <strong>every Quality Level</strong>, not only the tier that happens to be active.</p>
+<p>Adding a Dashboard installs these six Renderer Features straight away — and installs them on <strong>every Quality Level</strong>, not only the tier that happens to be active.</p>
 
 <table>
   <thead>
@@ -1202,6 +1244,10 @@
     <tr>
       <td><strong>ZLZ Env Underwater</strong></td>
       <td>What the camera sees while submerged : underwater fog, and the transition on the way down</td>
+    </tr>
+    <tr>
+      <td><strong>ZLZ Env Occlusion Mask</strong></td>
+      <td>Keeps characters readable behind scenery : holes, a line and a fill. See <a href="/env/shader/occlusion-mask/">Occlusion Mask</a></td>
     </tr>
   </tbody>
 </table>

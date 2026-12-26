@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Occlusion Mask | ZLZ Env Shader</title>
+  
+  <meta name="description" content="ZLZ Env Shader documentation — painted surfaces, grass and water for stylized environments in Unity URP." />
+  <link rel="canonical" href="https://zlz-studio.github.io/env/shader/occlusion-mask/" />
+
+  <!-- Link previews (Discord, Unity Forum, X) -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ZLZ Studio" />
+  <meta property="og:title" content="Occlusion Mask | ZLZ Env Shader" />
+  <meta property="og:description" content="ZLZ Env Shader documentation — painted surfaces, grass and water for stylized environments in Unity URP." />
+  <meta property="og:url" content="https://zlz-studio.github.io/env/shader/occlusion-mask/" />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b0f14;
+      color: #e6edf3;
+    }
+
+    a {
+      color: #8ab4f8;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .docs-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 280px;
+      background: #111827;
+      border-right: 1px solid #1f2937;
+      padding: 20px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: overlay;
+      overflow-x: hidden; /* เพิ่มบรรทัดนี้ */
+    }
+    
+    .sidebar h2 {
+      font-size: 18px;
+      margin: 0 0 16px;
+      color: #ffffff;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    
+    .sidebar h3 {
+      font-size: 12px;
+      margin: 20px 0 8px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+    
+    .sidebar a {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      color: #d1d5db;
+      margin-bottom: 2px;
+      line-height: 1.35;
+      font-size: 13px;
+      font-weight: 400;
+    }
+    
+    .sidebar a:hover {
+      background: #1f2937;
+      text-decoration: none;
+      color: #fff;
+    }
+    
+    .sidebar a.active {
+      background: #263244;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* tree-style sub items (e.g. changelog versions under Overview) */
+    .sidebar .sideTree {
+      margin-left: 14px;
+      border-left: 1px solid #2b3648;
+    }
+
+    .sidebar .sideTree a {
+      position: relative;
+      margin-left: 10px;
+      padding-left: 12px;
+    }
+
+    .sidebar .sideTree a::before {
+      content: "";
+      position: absolute;
+      left: -11px;
+      top: 50%;
+      width: 14px;
+      height: 1px;
+      background: #2b3648;
+    }
+
+    .content {
+      flex: 1;
+      width: 100%;
+      padding: 40px 48px;
+      color: #e5e7eb;
+      font-size: 15px;
+      line-height: 1.8;
+      display: flex;
+      justify-content: center;
+    }
+
+    .content-inner {
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .content h1,
+    .content h2,
+    .content h3,
+    .content h4 {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .content h1 {
+      margin: 0 0 20px;
+      font-size: 36px;
+      line-height: 1.2;
+    }
+
+    .content h2 {
+      margin: 40px 0 16px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    .content h3 {
+      margin: 28px 0 12px;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .content h4 {
+      margin: 24px 0 10px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .content p {
+      margin: 0 0 18px;
+    }
+
+    .content ul,
+    .content ol {
+      margin: 0 0 20px 24px;
+      padding-left: 20px;
+    }
+
+    .content li {
+      margin-bottom: 8px;
+    }
+
+    .content li > p {
+      margin-bottom: 8px;
+    }
+
+    .content hr {
+      margin: 32px 0;
+      border: none;
+      border-top: 1px solid #374151;
+    }
+
+    .content img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 20px 0;
+      border-radius: 10px;
+    }
+
+    .content code {
+      background: #161b22;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.95em;
+    }
+
+    .content pre {
+      background: #161b22;
+      padding: 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    .content pre code {
+      background: transparent;
+      padding: 0;
+    }
+
+    .content a {
+      color: #8ab4f8;
+    }
+
+    .content strong {
+      color: #ffffff;
+    }
+
+    .content em {
+      color: #d1d5db;
+    }
+
+    .content blockquote {
+      margin: 0 0 20px;
+      padding: 12px 16px;
+      border-left: 4px solid #374151;
+      background: #111827;
+      border-radius: 8px;
+    }
+
+    /* Markdown tables */
+    .content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 14px;
+      background: #111827;
+      border: 1px solid #1f2937;
+    }
+
+    .content th,
+    .content td {
+      padding: 12px 16px;
+      text-align: left;
+      vertical-align: top;
+      border: 1px solid #1f2937;
+    }
+
+    .content thead th {
+      background: #0d1117;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .content td:first-child {
+      color: #ffffff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .content tbody tr:nth-child(even) {
+      background: #0f1521;
+    }
+
+    .compare-container {
+      position: relative;
+      width: 100%;
+      margin: 24px 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      user-select: none;
+      aspect-ratio: 16 / 9;
+    }
+    
+    .compare-base {
+      position: relative;
+      width: 100%;
+    }
+    
+    .compare-base img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      border-radius: 0;
+      object-fit: cover;
+    }
+    
+    .compare-overlay {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 0 0 50%);
+    }
+    
+    .compare-overlay img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      border-radius: 0;
+      object-fit: cover;
+    }
+    
+    .compare-handle {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateX(-50%);
+      z-index: 3;
+      cursor: ew-resize;
+    }
+    
+    .compare-handle::before {
+      content: "↔";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    
+    .compare-label {
+      position: absolute;
+      top: 12px;
+      z-index: 4;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(17, 24, 39, 0.78);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      line-height: 1;
+      pointer-events: none;
+    }
+    
+    .compare-label.before {
+      left: 12px;
+    }
+    
+    .compare-label.after {
+      right: 12px;
+    }
+
+    .top-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    /* Multi-image compare */
+    .compare-container-multi {
+      width: 100%;
+      margin: 24px 0;
+      border-radius: 12px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      overflow: hidden;
+    }
+    
+    .compare-selector {
+      display: flex;
+      gap: 16px;
+      padding: 12px 14px;
+      background: #0d1117;
+      border-bottom: 1px solid #1f2937;
+      flex-wrap: wrap;
+    }
+    
+    .compare-picker {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    
+    .compare-picker-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .compare-picker-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    
+    .compare-picker-dot.left  { background: #8ab4f8; }
+    .compare-picker-dot.right { background: #f0a3c0; }
+    
+    .compare-picker-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    
+    .compare-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      background: transparent;
+      color: #d1d5db;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    
+    .compare-btn:hover {
+      background: #1f2937;
+      color: #fff;
+    }
+    
+    .compare-btn.active-left {
+      background: #1a2744;
+      border-color: #8ab4f8;
+      color: #8ab4f8;
+    }
+    
+    .compare-btn.active-right {
+      background: #2d1a2a;
+      border-color: #f0a3c0;
+      color: #f0a3c0;
+    }
+    
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      user-select: none;
+    }
+    
+    .compare-stage .compare-base,
+    .compare-stage .compare-overlay {
+      position: absolute;
+      inset: 0;
+    }
+    
+    .compare-stage .compare-base img,
+    .compare-stage .compare-overlay img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      margin: 0;
+      border-radius: 0;
+    }
+    
+    .compare-stage .compare-overlay {
+      clip-path: inset(0 0 0 50%);
+    }
+    
+    .compare-stage .compare-handle {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      background: rgba(255,255,255,0.9);
+      transform: translateX(-50%);
+      z-index: 3;
+      cursor: ew-resize;
+    }
+    
+    .compare-stage .compare-handle::before {
+      content: "↔";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(17,24,39,0.9);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+    
+    .compare-stage .compare-label {
+      position: absolute;
+      top: 12px;
+      z-index: 4;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(17,24,39,0.78);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.12);
+      pointer-events: none;
+    }
+    
+    .compare-stage .compare-label.before { left: 12px; }
+    .compare-stage .compare-label.after  { right: 12px; }
+
+    @media (max-width: 900px) {
+      .docs-layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid #1f2937;
+      }
+
+      .content {
+        padding: 24px;
+      }
+
+      .content h1 {
+        font-size: 30px;
+      }
+
+      .content h2 {
+        font-size: 24px;
+      }
+
+      .content h3 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="docs-layout">
+    <aside class="sidebar">
+      
+
+<div class="sidebar">
+<h2>ZLZ Env Shader</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h3>Environment Shader</h3>
+
+
+<a href="/env/shader/"
+   class="">
+   Overview
+</a>
+
+
+<div class="sideTree">
+
+
+<a href="/env/shader/paint-mode/"
+   class="">
+   Paint Mode
+</a>
+
+
+
+<a href="/env/shader/triplanar/"
+   class="">
+   Triplanar
+</a>
+
+
+
+<a href="/env/shader/planar-reflection/"
+   class="">
+   Planar Reflection
+</a>
+
+
+
+<a href="/env/shader/screen-space-reflection/"
+   class="">
+   Screen Space Reflection
+</a>
+
+
+
+<a href="/env/shader/normal/"
+   class="">
+   Normal Map
+</a>
+
+
+
+<a href="/env/shader/specular/"
+   class="">
+   Specular &amp; Metallic
+</a>
+
+
+
+<a href="/env/shader/rim-light/"
+   class="">
+   Rim Light
+</a>
+
+
+
+<a href="/env/shader/halftone/"
+   class="">
+   Halftone
+</a>
+
+
+
+<a href="/env/shader/stochastic-tiling/"
+   class="">
+   Stochastic Sampling
+</a>
+
+
+
+<a href="/env/shader/snow-accumulation/"
+   class="">
+   Surface Accumulation
+</a>
+
+
+
+<a href="/env/shader/leaf-wind/"
+   class="">
+   Wind
+</a>
+
+
+
+<a href="/env/shader/emissive/"
+   class="">
+   Emission
+</a>
+
+
+
+<a href="/env/shader/fog/"
+   class="">
+   Fog
+</a>
+
+
+
+<a href="/env/shader/occlusion-mask/"
+   class="active">
+   Occlusion Mask
+</a>
+
+
+<!-- TODO: remaining Environment Shader sub-pages -->
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<h3>Grass</h3>
+
+
+<a href="/env/grass/"
+   class="">
+   Overview
+</a>
+
+
+<div class="sideTree">
+
+
+<a href="/env/grass/grass-setup/"
+   class="">
+   Grass Setup
+</a>
+
+
+
+<a href="/env/grass/grass-material/"
+   class="">
+   Grass Material
+</a>
+
+
+
+<a href="/env/grass/grass-global-wind/"
+   class="">
+   Grass Global Wind
+</a>
+
+
+
+<a href="/env/grass/grass-optimized/"
+   class="">
+   Grass Optimized
+</a>
+
+
+
+<a href="/env/grass/grass-color-camera/"
+   class="">
+   Grass Color Camera
+</a>
+
+
+
+<a href="/env/grass/grass-interaction/"
+   class="">
+   Grass Interaction
+</a>
+
+
+
+<a href="/env/grass/grass-lod/"
+   class="">
+   Grass LOD
+</a>
+
+
+
+<a href="/env/grass/grass-edges/"
+   class="">
+   Grass Edges
+</a>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<h3>Water</h3>
+
+
+<a href="/env/water/"
+   class="">
+   Overview
+</a>
+
+
+<div class="sideTree">
+
+
+<a href="/env/water/water-interaction/"
+   class="">
+   Water Interaction
+</a>
+
+
+
+<a href="/env/water/water-waves/"
+   class="">
+   Water Waves
+</a>
+
+
+
+<a href="/env/water/water-floater/"
+   class="">
+   Water Floater
+</a>
+
+
+
+<a href="/env/water/water-foam/"
+   class="">
+   Water Foam
+</a>
+
+
+
+<a href="/env/water/water-ring-wave/"
+   class="">
+   Water Ring Wave
+</a>
+
+
+
+<a href="/env/water/water-sparkle/"
+   class="">
+   Water Sparkle
+</a>
+
+
+
+<a href="/env/water/water-caustics/"
+   class="">
+   Water Caustics
+</a>
+
+
+
+<a href="/env/water/water-underwater/"
+   class="">
+   Underwater
+</a>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<h3>FX Runtime</h3>
+
+
+
+<div class="sideTree">
+
+
+<a href="/env/fx/target-darken/"
+   class="">
+   Target Darken FX Runtime
+</a>
+
+
+<!-- TODO: Light Sweep, Upgrade -->
+
+</div>
+
+
+<h3>Changelog</h3>
+
+<a href="/env/changelog/"
+   class="">
+   Overview
+</a>
+
+<div class="sideTree">
+
+<a href="/env/changelog/2.3.0/"
+   class="">
+   v2.3.0
+</a>
+
+<a href="/env/changelog/2.2.0/"
+   class="">
+   v2.2.0
+</a>
+
+<a href="/env/changelog/2.1.0/"
+   class="">
+   v2.1.0
+</a>
+
+<a href="/env/changelog/2.0.0/"
+   class="">
+   v2.0.0
+</a>
+
+<a href="/env/changelog/1.9.0/"
+   class="">
+   v1.9.0
+</a>
+
+<a href="/env/changelog/1.8.0/"
+   class="">
+   v1.8.0
+</a>
+
+<a href="/env/changelog/1.7.0/"
+   class="">
+   v1.7.0
+</a>
+
+<a href="/env/changelog/1.6.0/"
+   class="">
+   v1.6.0
+</a>
+
+<a href="/env/changelog/1.5.0/"
+   class="">
+   v1.5.0
+</a>
+
+<a href="/env/changelog/1.4.0/"
+   class="">
+   v1.4.0
+</a>
+
+<a href="/env/changelog/1.3.0/"
+   class="">
+   v1.3.0
+</a>
+
+<a href="/env/changelog/1.2.0/"
+   class="">
+   v1.2.0
+</a>
+
+<a href="/env/changelog/1.1.0/"
+   class="">
+   v1.1.0
+</a>
+
+<a href="/env/changelog/1.0.0/"
+   class="">
+   v1.0.0
+</a>
+
+</div>
+
+<h3>Other Products</h3>
+
+<a href="/features/">ZLZ Anime Shader Docs</a>
+
+</div>
+
+
+
+    </aside>
+
+    <main class="content">
+      <div class="content-inner">
+        <a class="top-link" href="/">← Back to Home</a>
+        <h1 id="occlusion-mask">Occlusion Mask</h1>
+
+<blockquote>
+  <p><strong>New in v2.3.0.</strong></p>
+</blockquote>
+
+<p><img src="../occlusion-mask/OcclusionMask.png" alt="OcclusionMask" /></p>
+
+<p><strong>See characters behind walls.</strong> When scenery hides a character, the hidden part stays readable: a coloured silhouette, a line around it, and optionally the wall itself opens so the real character shows through.</p>
+
+<p>Made for top-down, isometric and third-person games where a wall, a pillar or a tree regularly comes between the camera and the player.</p>
+
+<ul>
+  <li><strong>Characters can use any shader.</strong> They are marked with a component or a layer, nothing is changed on their materials</li>
+  <li><strong>Line and Fill work over any scenery</strong>, whatever its shader</li>
+  <li><strong>Holes</strong> open the scenery itself, on materials that use ZLZ Env Shader</li>
+  <li><strong>Groups</strong> give each kind of character its own look, for example blue for the player and red for enemies</li>
+  <li><strong>Every setting lives on the Renderer Feature</strong>, so it is set once and works in every scene</li>
+  <li><strong>Always on, or switched from game code</strong> with a fade in and a fade out</li>
+  <li>Supports Orthographic cameras</li>
+</ul>
+
+<h2 id="showcase-occlusion-mask">Showcase Occlusion Mask</h2>
+<div style="margin: 20px 0; border-radius: 10px; overflow: hidden;">
+  <video src="/env/shader/occlusion-mask/OcclusionMask_Showcase.mp4" autoplay="" loop="" muted="" playsinline="" preload="metadata" controls="" style="display: block; width: 100%; height: auto;">
+  </video>
+</div>
+
+<hr />
+
+<h2 id="concept--three-effects-one-mask">Concept : Three Effects, One Mask</h2>
+
+<p>The feature draws up to three things where a character is behind scenery. Each group switches them on and off separately, so they can be combined freely.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Effect</th>
+      <th>What you see</th>
+      <th>Works on</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Fill</strong></td>
+      <td>The hidden part of the character painted in one colour</td>
+      <td>Any scenery, any shader</td>
+    </tr>
+    <tr>
+      <td><strong>Line</strong></td>
+      <td>An outline around the hidden part</td>
+      <td>Any scenery, any shader</td>
+    </tr>
+    <tr>
+      <td><strong>Holes</strong></td>
+      <td>The scenery opens in the shape of the character, and the real character shows through</td>
+      <td>Materials using ZLZ Env Shader with <strong>Occlusion Mask</strong> switched on</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Typical combinations :</p>
+
+<ul>
+  <li><strong>Fill + Line, no Holes</strong> : a clean coloured silhouette. The cheapest option, and it needs nothing on the scenery</li>
+  <li><strong>Holes + Line</strong> : the real character is visible through the wall, with a line that keeps its shape readable</li>
+  <li><strong>Holes + a half transparent Fill</strong> : the character shows through, tinted with the group colour</li>
+</ul>
+
+<p>A part of the character that is not hidden is left completely alone.</p>
+
+<hr />
+
+<h2 id="setup">Setup</h2>
+
+<h3 id="1-renderer-feature">1. Renderer Feature</h3>
+
+<p><strong><code class="language-plaintext highlighter-rouge">ZLZ Env Occlusion Mask</code></strong> is installed together with the other ZLZ Env features, on every Quality Level, and is switched on from the start. If it was removed, the <strong>Occlusion Mask</strong> section of the Dashboard shows an <code class="language-plaintext highlighter-rouge">Install Occlusion Mask Feature</code> button. <code class="language-plaintext highlighter-rouge">Open Settings</code> in the same section selects the URP Renderer that holds the settings.</p>
+
+<p>With no marked character in view the feature draws nothing and costs nothing.</p>
+
+<h3 id="2-mark-the-characters">2. Mark the characters</h3>
+
+<p>There are two ways, and they can be mixed. Pick whichever fits how your project is organised.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th><strong>Component</strong></th>
+      <th><strong>Layers</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>How</strong></td>
+      <td>Add <strong><code class="language-plaintext highlighter-rouge">ZLZ_Env Occlusion Target</code></strong> to the root of the character and pick a <strong>Group</strong></td>
+      <td>Tick the layers in the group’s <strong>Layers</strong> field on the Renderer Feature</td>
+    </tr>
+    <tr>
+      <td><strong>Fits</strong></td>
+      <td>Prefabs, and projects where layers are already used for something else</td>
+      <td>Projects that already keep characters and enemies on their own layers</td>
+    </tr>
+    <tr>
+      <td><strong>Per character switch</strong></td>
+      <td>Enable or disable the component</td>
+      <td>Move the object to another layer</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The component is found at <code class="language-plaintext highlighter-rouge">Add Component &gt; ZLZ &gt; Environment Shader &gt; ZLZ_Env Occlusion Target</code>. It covers every mesh below the object it sits on, and it travels with the Prefab.</p>
+
+<h3 id="3-scenery-that-should-open-holes-only">3. Scenery that should open (Holes only)</h3>
+
+<p>On each scenery material that should open, turn on <strong>Occlusion Mask</strong> in the Features grid. There is no section to tune in the material : how much it opens is set per group on the Renderer Feature.</p>
+
+<p>Skip this step if you only want Fill and Line.</p>
+
+<blockquote>
+  <p>Turn it on only on the materials that really hide characters, such as walls, pillars and roofs. Every material that has it on does a little extra work per pixel, so a floor or a distant backdrop gains nothing from it.</p>
+</blockquote>
+
+<h3 id="4-scenery-that-should-never-count-optional">4. Scenery that should never count (optional)</h3>
+
+<p>Low steps, stairs or a ledge the character stands behind can trigger a line or a fill where you do not want one. Add <strong><code class="language-plaintext highlighter-rouge">ZLZ_Env Occlusion Ignore</code></strong> to that object, or to a parent, and no line and no fill appear where its meshes are in front. It works with any shader.</p>
+
+<hr />
+
+<h2 id="parameters--renderer-feature">Parameters : Renderer Feature</h2>
+
+<p>Open the URP Renderer asset and find <strong>ZLZ Env Occlusion Mask</strong>.</p>
+
+<h3 id="activation">Activation</h3>
+
+<ul>
+  <li><strong>Activation</strong> (default <code class="language-plaintext highlighter-rouge">Always</code>)
+    <ul>
+      <li><strong><em>Always</em> :</strong> the effect works all the time</li>
+      <li><strong><em>By Script</em> :</strong> the effect is hidden when the game starts, until a script calls <code class="language-plaintext highlighter-rouge">ZLZ_EnvOcclusion.Show()</code>. Outside Play Mode it is shown, so the look can be tuned</li>
+    </ul>
+  </li>
+  <li><strong>Fade Settings</strong> (By Script only) : the asset holding the duration and curve of the fade in and the fade out. <code class="language-plaintext highlighter-rouge">New</code> creates one next to the renderer. Left empty, the fade takes a quarter of a second and is eased</li>
+  <li><strong>Test</strong> (By Script only) : <code class="language-plaintext highlighter-rouge">Show</code> and <code class="language-plaintext highlighter-rouge">Hide</code> play the fade in the Game view, in Edit Mode and in Play Mode. They are a preview and are not saved</li>
+</ul>
+
+<h3 id="groups">Groups</h3>
+
+<p>One entry per kind of character, up to <code class="language-plaintext highlighter-rouge">8</code>. The package starts with <strong>Character</strong> and <strong>Enemy</strong>. Where two groups overlap on screen, the later entry wins.</p>
+
+<ul>
+  <li><strong>Name</strong> : the name a <code class="language-plaintext highlighter-rouge">ZLZ_Env Occlusion Target</code> picks in its Group dropdown</li>
+  <li><strong>Enabled</strong> : switches the whole group off without deleting it</li>
+  <li><strong>Layers</strong> : optional. Everything on these layers joins the group without a component</li>
+  <li><strong>Hole Amount</strong> (<code class="language-plaintext highlighter-rouge">0–1</code>, default <code class="language-plaintext highlighter-rouge">0.5</code>) : how much of the scenery opens in front of a hidden member. <code class="language-plaintext highlighter-rouge">0</code> = no holes, <code class="language-plaintext highlighter-rouge">0.5</code> = every second pixel, <code class="language-plaintext highlighter-rouge">0.75</code> = three pixels in four, <code class="language-plaintext highlighter-rouge">1</code> = fully open</li>
+  <li><strong>Outline</strong> : draws the line around the hidden part</li>
+  <li><strong>Outline Color</strong> : the line colour. Alpha is its opacity</li>
+  <li><strong>Outline Width</strong> (<code class="language-plaintext highlighter-rouge">1–4</code>, default <code class="language-plaintext highlighter-rouge">2</code>) : the line width in pixels</li>
+  <li><strong>Fill</strong> : colours the hidden part</li>
+  <li><strong>Fill Color</strong> : the silhouette colour. Alpha is its opacity : <code class="language-plaintext highlighter-rouge">1</code> = solid silhouette, <code class="language-plaintext highlighter-rouge">0.5</code> = mixed with what shows through the holes</li>
+</ul>
+
+<blockquote>
+  <p><strong>Hole Amount and Fill alpha work against each other.</strong> A solid Fill covers the character that the holes reveal. If you want to see the real character, lower the Fill alpha or switch Fill off. If you want a flat silhouette, Hole Amount can stay at <code class="language-plaintext highlighter-rouge">0</code>.</p>
+</blockquote>
+
+<blockquote>
+  <p>Holes are a dot pattern, not real transparency. A lower Hole Amount keeps more of the wall and reads as a soft see-through. A higher one shows more of the character, and the dots are easier to notice up close. Anti-aliasing such as TAA softens the pattern.</p>
+</blockquote>
+
+<h3 id="shared-settings">Shared settings</h3>
+
+<ul>
+  <li><strong>Depth Bias</strong> (default <code class="language-plaintext highlighter-rouge">0.3</code>) : the scenery has to be at least this many metres nearer to the camera than the character before it counts as hiding it. This stops a floor or a wall the character is touching from opening or drawing a line. Raise it if the effect appears around the feet, lower it if thin cover close to the character is being skipped</li>
+  <li><strong>Downsample</strong> (<code class="language-plaintext highlighter-rouge">1–4</code>, default <code class="language-plaintext highlighter-rouge">1</code>) : the resolution divider of the mask. <code class="language-plaintext highlighter-rouge">1</code> = screen resolution. <code class="language-plaintext highlighter-rouge">2</code> = half, which is cheaper and makes the edges one pixel coarser</li>
+  <li><strong>Scene View</strong> (default off) : also shows the effect in the Scene view. Off keeps scene editing undisturbed</li>
+</ul>
+
+<blockquote>
+  <p><strong>Each Quality Level has its own URP Renderer</strong>, and each renderer keeps its own copy of these settings. A colour changed on one tier does not change the others.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="fade-settings">Fade Settings</h2>
+
+<p>Used when Activation is By Script. Create the asset with the <code class="language-plaintext highlighter-rouge">New</code> button on the Renderer Feature, or from <code class="language-plaintext highlighter-rouge">Create &gt; ZLZ &gt; FX Settings &gt; Env Occlusion Fade Settings</code>.</p>
+
+<ul>
+  <li><strong>Fade In Duration</strong> (default <code class="language-plaintext highlighter-rouge">0.25</code>) : seconds</li>
+  <li><strong>Fade In Curve</strong> : the strength over the fade in, from <code class="language-plaintext highlighter-rouge">0</code> to <code class="language-plaintext highlighter-rouge">1</code></li>
+  <li><strong>Fade Out Duration</strong> (default <code class="language-plaintext highlighter-rouge">0.25</code>) : seconds</li>
+  <li><strong>Fade Out Curve</strong> : the strength over the fade out, from <code class="language-plaintext highlighter-rouge">1</code> to <code class="language-plaintext highlighter-rouge">0</code></li>
+</ul>
+
+<p>Holes, line and fill fade together. One asset can be shared by every renderer.</p>
+
+<hr />
+
+<h2 id="scripting">Scripting</h2>
+
+<p>Set <strong>Activation</strong> to <code class="language-plaintext highlighter-rouge">By Script</code> on the Renderer Feature, add <code class="language-plaintext highlighter-rouge">using ZLZ.EnvironmentShader;</code>, then call :</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Fade in and out (uses the Fade Settings)</span>
+<span class="n">ZLZ_EnvOcclusion</span><span class="p">.</span><span class="nf">Show</span><span class="p">();</span>
+<span class="n">ZLZ_EnvOcclusion</span><span class="p">.</span><span class="nf">Hide</span><span class="p">();</span>
+<span class="n">ZLZ_EnvOcclusion</span><span class="p">.</span><span class="nf">SetShown</span><span class="p">(</span><span class="k">true</span><span class="p">);</span>
+
+<span class="c1">// No fade</span>
+<span class="n">ZLZ_EnvOcclusion</span><span class="p">.</span><span class="nf">Show</span><span class="p">(</span><span class="n">instant</span><span class="p">:</span> <span class="k">true</span><span class="p">);</span>
+<span class="n">ZLZ_EnvOcclusion</span><span class="p">.</span><span class="nf">Hide</span><span class="p">(</span><span class="n">instant</span><span class="p">:</span> <span class="k">true</span><span class="p">);</span>
+
+<span class="c1">// Check state</span>
+<span class="kt">bool</span> <span class="n">shown</span>  <span class="p">=</span> <span class="n">ZLZ_EnvOcclusion</span><span class="p">.</span><span class="n">IsShown</span><span class="p">;</span>
+<span class="kt">bool</span> <span class="n">fading</span> <span class="p">=</span> <span class="n">ZLZ_EnvOcclusion</span><span class="p">.</span><span class="n">IsFading</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>The calls are global : they switch the effect for every group at once. The fade runs on real time, so it also plays while the game is paused with <code class="language-plaintext highlighter-rouge">Time.timeScale = 0</code>. While hidden, nothing is drawn.</p>
+
+<blockquote>
+  <p>With By Script the effect starts <strong>hidden</strong>. If it should be visible from the first frame, call <code class="language-plaintext highlighter-rouge">ZLZ_EnvOcclusion.Show(instant: true)</code> when the scene starts. With Activation set to <code class="language-plaintext highlighter-rouge">Always</code>, these calls are ignored.</p>
+</blockquote>
+
+<h3 id="example--show-it-only-while-the-player-is-indoors">Example : show it only while the player is indoors</h3>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">void</span> <span class="nf">OnTriggerEnter</span><span class="p">(</span><span class="n">Collider</span> <span class="n">other</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="nf">CompareTag</span><span class="p">(</span><span class="s">"Player"</span><span class="p">))</span> <span class="n">ZLZ_EnvOcclusion</span><span class="p">.</span><span class="nf">Show</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="k">void</span> <span class="nf">OnTriggerExit</span><span class="p">(</span><span class="n">Collider</span> <span class="n">other</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="nf">CompareTag</span><span class="p">(</span><span class="s">"Player"</span><span class="p">))</span> <span class="n">ZLZ_EnvOcclusion</span><span class="p">.</span><span class="nf">Hide</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="switching-one-character">Switching one character</h3>
+
+<p>Enable or disable its <code class="language-plaintext highlighter-rouge">ZLZ_Env Occlusion Target</code>. This works with both Activation modes.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">enemy</span><span class="p">.</span><span class="n">GetComponent</span><span class="p">&lt;</span><span class="n">ZLZ_EnvOcclusionTarget</span><span class="p">&gt;().</span><span class="n">enabled</span> <span class="p">=</span> <span class="k">false</span><span class="p">;</span>   <span class="c1">// this enemy is no longer revealed</span>
+</code></pre></div></div>
+
+<h3 id="characters-that-change-at-runtime">Characters that change at runtime</h3>
+
+<p>The component collects the meshes below it when it is enabled. After adding or removing meshes under the character, such as equipping a weapon or swapping an outfit, call :</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">character</span><span class="p">.</span><span class="n">GetComponent</span><span class="p">&lt;</span><span class="n">ZLZ_EnvOcclusionTarget</span><span class="p">&gt;().</span><span class="nf">Refresh</span><span class="p">();</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="demo-scene">Demo Scene</h2>
+
+<p><code class="language-plaintext highlighter-rouge">ZLZ_Env_Demo_OcclusionMask</code> shows two groups behind walls. Press <strong>Space</strong> in Play Mode to show and hide the effect with its fade.</p>
+
+<p>The scene uses a small demo script, <code class="language-plaintext highlighter-rouge">ZLZ_EnvOcclusionDemo</code>, which switches the Renderer Feature to By Script while it runs and puts the original value back afterwards. In your own game, set Activation on the Renderer Feature instead.</p>
+
+<hr />
+
+<h2 id="limits">Limits</h2>
+
+<ul>
+  <li><strong>Holes need the material’s own switch.</strong> Scenery without <strong>Occlusion Mask</strong> turned on does not open. Line and Fill still appear over it</li>
+  <li><strong>Holes need ZLZ Env Shader on the scenery.</strong> Scenery using another shader gets Line and Fill only</li>
+  <li><strong>A character that uses ZLZ Env Shader should leave Occlusion Mask off on its own materials.</strong> With it on, the character opens for the characters standing behind it</li>
+  <li><strong>Transparent character materials are skipped.</strong> Transparent helpers such as a contact shadow quad or an aura stay out, so they do not add their shape to the silhouette</li>
+  <li><strong>Alpha-clipped character parts use the full shape of their mesh.</strong> A cut-out card, such as hair or a skirt drawn on a flat quad, is seen as the whole quad and not as the clipped picture</li>
+  <li><strong>Shadows are not opened.</strong> A wall with holes still casts its full shadow</li>
+  <li><strong>Baked Occlusion Culling can remove a fully hidden character before it is drawn</strong>, and then there is nothing to see through the holes. If you use baked Occlusion Culling together with Holes, turn off <strong>Dynamic Occlusion</strong> on the character’s renderers</li>
+  <li><strong>Only the main view shows the effect.</strong> Cameras that render into a Render Texture, such as a minimap or a portrait, and Overlay cameras of a camera stack keep solid scenery</li>
+  <li><strong>VR is not supported.</strong> The feature stays off for XR cameras</li>
+</ul>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.compare-container').forEach((container) => {
+      const overlay = container.querySelector('.compare-overlay');
+      const handle = container.querySelector('.compare-handle');
+
+      if (!overlay || !handle) return;
+
+      let dragging = false;
+
+      function setPosition(clientX) {
+        const rect = container.getBoundingClientRect();
+        let x = clientX - rect.left;
+        x = Math.max(0, Math.min(x, rect.width));
+
+        const percent = (x / rect.width) * 100;
+        overlay.style.clipPath = `inset(0 0 0 ${percent}%)`;
+        handle.style.left = percent + '%';
+      }
+
+      function startDrag(e) {
+        dragging = true;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        setPosition(clientX);
+      }
+
+      function onMove(e) {
+        if (!dragging) return;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        setPosition(clientX);
+      }
+
+      function endDrag() {
+        dragging = false;
+      }
+
+      handle.addEventListener('mousedown', startDrag);
+      container.addEventListener('mousedown', startDrag);
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', endDrag);
+
+      handle.addEventListener('touchstart', startDrag, { passive: true });
+      container.addEventListener('touchstart', startDrag, { passive: true });
+
+      window.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('touchend', endDrag);
+    });
+
+    // Multi-image compare
+    document.querySelectorAll('.compare-container-multi').forEach((container) => {
+      const stage      = container.querySelector('.compare-stage');
+      const baseImg    = stage.querySelector('.compare-base img');
+      const overlayImg = stage.querySelector('.compare-overlay img');
+      const labelLeft  = stage.querySelector('.compare-label.before');
+      const labelRight = stage.querySelector('.compare-label.after');
+      const handle     = stage.querySelector('.compare-handle');
+      const overlay    = stage.querySelector('.compare-overlay');
+    
+      // Drag
+      let dragging = false;
+      function setPosition(clientX) {
+        const rect = stage.getBoundingClientRect();
+        const pct = Math.max(0, Math.min((clientX - rect.left) / rect.width, 1)) * 100;
+        overlay.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        handle.style.left = pct + '%';
+      }
+      stage.addEventListener('mousedown',  (e) => { dragging = true; setPosition(e.clientX); });
+      window.addEventListener('mousemove', (e) => { if (dragging) setPosition(e.clientX); });
+      window.addEventListener('mouseup',   ()  => dragging = false);
+      stage.addEventListener('touchstart', (e) => { dragging = true; setPosition(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchmove', (e) => { if (dragging) setPosition(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchend',  ()  => dragging = false);
+    
+      // Left picker
+      container.querySelectorAll('.left-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          container.querySelectorAll('.left-btn').forEach(b => b.classList.remove('active-left'));
+          btn.classList.add('active-left');
+          baseImg.src = btn.dataset.src;
+          labelLeft.textContent = btn.dataset.val;
+        });
+      });
+    
+      // Right picker
+      container.querySelectorAll('.right-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          container.querySelectorAll('.right-btn').forEach(b => b.classList.remove('active-right'));
+          btn.classList.add('active-right');
+          overlayImg.src = btn.dataset.src;
+          labelRight.textContent = btn.dataset.val;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
